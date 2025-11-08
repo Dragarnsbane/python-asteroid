@@ -16,16 +16,16 @@ def main():
 #inifinite loop to run game
     while True:
 
-
+        log_state()
         for event in pygame.event.get():
             if event.type ==pygame.QUIT:
                 return
 
     #fill screen with black
-    screen.fill("black")
+        screen.fill("black")
 
     #refresh the screen
-    pygame.display.flip()
+        pygame.display.flip()
 
 
 if __name__ == "__main__":
