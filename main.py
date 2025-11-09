@@ -1,6 +1,7 @@
 import pygame
 from constants import *
 from logger import log_state
+from player import Player
 
 def main():
     print("Starting Asteroids!")
@@ -15,6 +16,8 @@ def main():
 #create a clock to cap the frame rate
     clock = pygame.time.Clock()
 
+    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+
     dt = 0
 #inifinite loop to run game
     while True:
@@ -26,6 +29,8 @@ def main():
 
     #fill screen with black
         screen.fill("black")
+
+        player.draw(screen)
 
     #refresh the screen
         pygame.display.flip()
