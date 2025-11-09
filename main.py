@@ -12,13 +12,16 @@ def main():
 
 #initialize screen
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+#create a clock to cap the frame rate
+    clock = pygame.time.Clock()
 
+    dt = 0
 #inifinite loop to run game
     while True:
 
         log_state()
         for event in pygame.event.get():
-            if event.type ==pygame.QUIT:
+            if event.type == pygame.QUIT:
                 return
 
     #fill screen with black
@@ -26,7 +29,9 @@ def main():
 
     #refresh the screen
         pygame.display.flip()
-
+    #Cap to 60 frames per second
+        dt = clock.tick(60) / 1000
+        
 
 if __name__ == "__main__":
     main()
