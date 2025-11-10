@@ -22,11 +22,16 @@ def main():
 #inifinite loop to run game
     while True:
 
-        log_state()
+    #Cap to 60 frames per second
+        dt = clock.tick(60) / 1000
+
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
-
+        
+        player.update(dt)
+        
+        log_state()
     #fill screen with black
         screen.fill("black")
 
@@ -34,8 +39,8 @@ def main():
 
     #refresh the screen
         pygame.display.flip()
-    #Cap to 60 frames per second
-        dt = clock.tick(60) / 1000
+    
+        
         
 
 if __name__ == "__main__":
