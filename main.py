@@ -16,8 +16,14 @@ def main():
 #create a clock to cap the frame rate
     clock = pygame.time.Clock()
 
-    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    #sprite is a game object
 
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    Player.containers = (updatable, drawable)
+
+    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    
     dt = 0
 #inifinite loop to run game
     while True:
@@ -28,15 +34,21 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
+        #Escape key exits
+        #keys = pygame.key.get_pressed()
+        #if keys[pygame.K_ESCAPE]:
+        #   return
+
+        updatable.update(dt)
+
         
-        player.update(dt)
-        
-        log_state()
     #fill screen with black
         screen.fill("black")
 
-        player.draw(screen)
+        for sprite in drawable:
+            sprite.draw(screen)
 
+        log_state()
     #refresh the screen
         pygame.display.flip()
     
